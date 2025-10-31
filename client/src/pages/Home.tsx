@@ -1,3 +1,4 @@
+import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
 import AmenitiesShowcase from "@/components/AmenitiesShowcase";
 import SuitesGallery from "@/components/SuitesGallery";
@@ -6,7 +7,7 @@ import TestimonialsCarousel from "@/components/TestimonialsCarousel";
 import AchievementStats from "@/components/AchievementStats";
 import ReservationCTA from "@/components/ReservationCTA";
 import Footer from "@/components/Footer";
-import { Sparkles, UtensilsCrossed, Waves, Bell, Anchor, Grape, Flower2 } from 'lucide-react';
+import { Sparkles, UtensilsCrossed, Waves, Bell, Anchor, Wine, Flower2 } from 'lucide-react';
 
 import heroImage from '@assets/generated_images/Luxury_hotel_hero_exterior_fbc70cc6.png';
 import spaImage from '@assets/generated_images/Spa_treatment_room_amenity_266c28ec.png';
@@ -111,8 +112,8 @@ export default function Home() {
       description: "Explore the coastline aboard our luxury yacht with a dedicated crew and gourmet catering.",
     },
     {
-      icon: Grape,
-      title: "Rooftop Grape Dining",
+      icon: Wine,
+      title: "Rooftop Champagne Dining",
       description: "Indulge in an exclusive chef's table experience under the stars with vintage champagne.",
     },
     {
@@ -176,6 +177,8 @@ export default function Home() {
 
   return (
     <div className="min-h-screen">
+      <Header />
+      
       <HeroSection
         backgroundImage={heroImage}
         title="Elysian Heights"
@@ -192,7 +195,9 @@ export default function Home() {
         }}
       />
 
-      <AmenitiesShowcase amenities={amenities} />
+      <div id="amenities">
+        <AmenitiesShowcase amenities={amenities} />
+      </div>
 
       <div id="suites">
         <SuitesGallery 
@@ -201,15 +206,19 @@ export default function Home() {
         />
       </div>
 
-      <PremiumExperiences
-        backgroundImage={experiencesImage}
-        experiences={experiences}
-        onLearnMore={(title) => console.log(`Learn more about: ${title}`)}
-      />
+      <div id="experiences">
+        <PremiumExperiences
+          backgroundImage={experiencesImage}
+          experiences={experiences}
+          onLearnMore={(title) => console.log(`Learn more about: ${title}`)}
+        />
+      </div>
 
       <AchievementStats stats={stats} />
 
-      <TestimonialsCarousel testimonials={testimonials} />
+      <div id="testimonials">
+        <TestimonialsCarousel testimonials={testimonials} />
+      </div>
 
       <div id="reservation">
         <ReservationCTA
